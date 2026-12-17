@@ -7,7 +7,6 @@ In Assignment 1, we cleaned the transaction data and identified which orders to 
 | File | What you can open here |
 | --- | --- |
 | [Assignments 1 and 2](notebook/assignments_1_and_2.ipynb) | Our combined Python notebook, including the code, results, and commentary for each question |
-| [Notebook guide](notebook/README.md) | Where to find each question and how to run the notebook |
 | [Transaction data](data/transaction_data.csv) | The original transaction records we used for both assignments |
 | [Metadata](data/meta_data.csv) | The column names and descriptions provided with our dataset |
 
@@ -15,7 +14,7 @@ In Assignment 1, we cleaned the transaction data and identified which orders to 
 
 ### Step 1. Checking the column names and values (Questions 1 and 2)
 
-We started with 728,463 transaction records. We compared the nine column names with the [metadata](data/README.md) and corrected the three that did not match. We then used `describe()` to check the order quantities, unit prices, and lead times.
+We started with 728,463 transaction records. We compared the nine column names with the [metadata](data/meta_data.csv) and corrected the three that did not match. We then used `describe()` to check the order quantities, unit prices, and lead times.
 
 One of the results that stood out was a maximum lead time of 2,800 days. For example, SKU `A963AFB6` had a lead time of 2,800 days for one transaction and 28 days for its other 1,728 transactions. Leaving the 2,800 days in our calculation would have increased the average lead time and, in turn, the safety stock for this SKU. We corrected ten lead times from 1,400, 2,100, and 2,800 days to 14, 21, and 28 days, respectively. We also corrected ten negative unit prices.
 
