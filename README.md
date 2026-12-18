@@ -90,8 +90,6 @@ At the 95% service level, the median was **176.61 units**. We also tested how th
 
 Keep the [data](data/), [notebook](notebook/), and [queries](queries/) folders next to each other. Open either notebook in VS Code or Jupyter with pandas, NumPy, and SciPy installed. Run the cells in order from the `notebook` folder.
 
-The original Assignment 3 submission used a folder named `notebooks`. In this repository, both notebooks share the `notebook` folder. Assignment 3 reads the SQLite database from `../data` and the two SQL files from `../queries`.
-
 ## Group members and references
 
 Daniel Ramirez, Diego Holguin, Jorge Hernandez Ramirez, and Suleiman Sahawneh completed these assignments. We used the transaction data, metadata and SQLite database provided for OM 620. Both notebooks include our references.
