@@ -1,13 +1,14 @@
 # OM 620 | Safety Stock Calculation
 
-This repository contains my group's first two assignments for OM 620, Tools and Technologies for Analytics, at California State University San Marcos, Fall 2026. The goal of both assignments was to determine how much safety stock to keep on hand for each finished good designated as make to stock.
+This repository contains my group's three assignments for OM 620, Tools and Technologies for Analytics, at California State University San Marcos, Fall 2026. We wanted to determine how much safety stock to keep on hand for each finished product made to stock.
 
-In Assignment 1, we cleaned the transaction data and identified which orders to include. In Assignment 2, we used those orders to calculate safety stock for **375 SKUs at service levels of 75%, 90%, and 95%**.
+In Assignment 1, we cleaned the transaction data and identified which orders to include. In Assignment 2, we used those orders to calculate safety stock for **375 SKUs at service levels of 75%, 90%, and 95%**. In Assignment 3, we used SQL and Python to analyze a separate dataset. We calculated safety stock for **281 SKUs** based on how much daily demand and production lead time varied for each product.
 
 | File | What you can open here |
 | --- | --- |
 | [Assignments 1 and 2](notebook/assignments_1_and_2.ipynb) | Our combined Python notebook, including the code, results, and commentary for each question |
-| [Transaction data](data/transaction_data.csv) | The original transaction records we used for both assignments |
+| [Assignment 3](notebook/assignment_3.ipynb) | Our Python notebook for analyzing daily demand and production lead times with data from SQLite |
+| [Transaction data](data/transaction_data.csv) | The original transaction records for Assignments 1 and 2 |
 | [Metadata](data/meta_data.csv) | The column names and descriptions provided with our dataset |
 
 ## Assignment 1 — Cleaning and exploring the transactions
@@ -63,14 +64,36 @@ We also checked whether the 1,445 zero-quantity orders affected our results. Exc
 
 One result that stood out was the difference between the two estimates for `084B19C4`. The empirical method gave us 279.63 units compared with 353.14 units under the normal model. When we went back to the transactions for this SKU, orders with a 14-day lead time averaged 9.72 units, compared with 23.12 units for 21 days and 90.78 units for 28 days.
 
-Given how much the order quantities varied for the same SKU, our next step would be to calculate safety stock separately for each lead time. We would also check the results using daily demand, including days without orders, since the course formula uses quantities per transaction and lead time in days.
+Given how much the order quantities varied for the same SKU, we would consider calculating safety stock separately for each lead time. We also wanted to see how using daily demand would affect the results, since we measured lead time in days.
+
+## Assignment 3 — Calculating safety stock with SQL and Python
+
+### Step 7. Checking the SQL results (Questions 1 and 2)
+
+We ran two queries against the [SQLite database](data/inventory_management.db) and loaded the results into pandas. The [transaction query](queries/transaction_data.sql) combined the orders from 2022 through 2024 and looked up each SKU's inventory type, stocking type, and unit price. The [lead time query](queries/lead_time.sql) calculated the number of days between the start and completion of each production order.
+
+The transaction query returned 1,929,155 rows for 500,589 orders because a SKU could have several matching records. For example, one 101-unit order for `DA719E27` appeared nine times. We included a SKU if at least one record identified it as a finished good made to stock. We then counted each order ID once, leaving **381,797 orders for 281 SKUs**. Counting the repeated rows would have overstated demand for these products by about 78%.
+
+### Step 8. Calculating safety stock using daily demand (Question 3)
+
+We added up each SKU's order quantities by day and counted days without orders as zero demand. We then calculated the average and standard deviation of daily demand and production lead time for each SKU.
+
+| Target service level | Mean safety stock per SKU (units) |
+| --- | ---: |
+| 80% | 323.70 |
+| 90% | 492.90 |
+| 95% | 632.63 |
+
+At the 95% service level, the median was **176.61 units**. We also tested how the estimates changed when we measured demand per order. For `0F77CE34`, the estimate was **230.81 units** using demand per order and **2,121.05 units** using daily demand. This product averaged 5.61 orders a day, so a single order represented only part of a typical day’s demand.
 
 ## Running the notebook
 
-Keep the [data](data/) and [notebook](notebook/) folders next to each other. Open the notebook in VS Code or Jupyter with pandas, NumPy, and SciPy installed. Run the cells in order from the notebook folder.
+Keep the [data](data/), [notebook](notebook/), and [queries](queries/) folders next to each other. Open either notebook in VS Code or Jupyter with pandas, NumPy, and SciPy installed. Run the cells in order from the `notebook` folder.
+
+The original Assignment 3 submission used a folder named `notebooks`. In this repository, both notebooks share the `notebook` folder. Assignment 3 reads the SQLite database from `../data` and the two SQL files from `../queries`.
 
 ## Group members and references
 
-Daniel Ramirez, Diego Holguin, Jorge Hernandez Ramirez, and Suleiman Sahawneh completed these assignments. We used the transaction data and metadata provided for OM 620. The notebook includes our references to the course lectures, assignment instructions, and SciPy functions.
+Daniel Ramirez, Diego Holguin, Jorge Hernandez Ramirez, and Suleiman Sahawneh completed these assignments. We used the transaction data, metadata and SQLite database provided for OM 620. Both notebooks include our references.
 
 [Back to my portfolio project](https://jorgehr01.github.io/om620_assignments/)
